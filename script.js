@@ -7,7 +7,6 @@ const savedCategoryCount = document.querySelector("#saved-category-count");
 const resourceGrid = document.querySelector("#resource-grid");
 const projectGrid = document.querySelector("#project-grid");
 const categoryDialog = document.querySelector("#category-dialog");
-const profileDialog = document.querySelector("#profile-dialog");
 const categoryDialogTopics = document.querySelector("#category-dialog-topics");
 const categorySaveStatus = document.querySelector("#category-save-status");
 
@@ -218,7 +217,7 @@ function updateSaveButton() {
 
 function closeDialog(dialog) {
   dialog.hidden = true;
-  if (categoryDialog.hidden && profileDialog.hidden) {
+  if (categoryDialog.hidden) {
     document.body.classList.remove("dialog-open");
     if (lastDialogTrigger && document.contains(lastDialogTrigger)) lastDialogTrigger.focus();
   }
@@ -375,29 +374,34 @@ categoryDialog.addEventListener("click", (event) => {
   }
 });
 
+function closeProfilePopovers() {
+  document.querySelectorAll(".profile-popover:not([hidden])").forEach((popover) => {
+    popover.hidden = true;
+    popover.previousElementSibling.setAttribute("aria-expanded", "false");
+  });
+}
+
 document.querySelectorAll("[data-open-profile]").forEach((button) => {
-  button.addEventListener("click", () => {
-    lastDialogTrigger = button;
-    profileDialog.hidden = false;
-    document.body.classList.add("dialog-open");
-    profileDialog.querySelector("[data-close-profile]").focus();
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const popover = button.parentElement.querySelector(".profile-popover");
+    const shouldOpen = popover.hidden;
+    closeProfilePopovers();
+    if (shouldOpen) {
+      popover.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+    }
   });
 });
 
-profileDialog.addEventListener("click", (event) => {
-  if (event.target === profileDialog || event.target.closest("[data-close-profile]")) {
-    closeDialog(profileDialog);
-  }
-});
-
-profileDialog.querySelectorAll("[data-profile-categories], [data-profile-saved]").forEach((link) => {
-  link.addEventListener("click", () => closeDialog(profileDialog));
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("[data-open-profile]")) closeProfilePopovers();
 });
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (!categoryDialog.hidden) closeDialog(categoryDialog);
-    if (!profileDialog.hidden) closeDialog(profileDialog);
+    closeProfilePopovers();
   }
 });
 

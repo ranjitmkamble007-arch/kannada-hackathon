@@ -9,13 +9,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=learning-tools-20261203" />
+    <link rel="stylesheet" href="styles.css?v=ranjit-name-popover-20261203" />
   </head>
   <body>
     <header class="nav-wrap">
       <nav class="nav container" aria-label="Main navigation">
         <div class="brand">
-          <button class="brand-mark" type="button" data-open-profile aria-label="Open Ranjit Shree profile">&lt;/&gt;</button>
+          <button class="brand-mark" type="button" data-open-profile aria-label="Show Ranjit Shree name" aria-expanded="false">&lt;/&gt;</button>
+          <span class="profile-popover" hidden>&quot;👽 RANJIT SHREE 💎&quot;</span>
           <a class="brand-name" href="#top">KANNADA <strong>HACKTHON</strong></a>
         </div>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
@@ -271,25 +272,13 @@
         </section>
       </div>
 
-      <div class="modal-overlay" id="profile-dialog" hidden>
-        <section class="modal-panel profile-panel" role="dialog" aria-modal="true" aria-labelledby="profile-title">
-          <button class="modal-close profile-close" type="button" data-close-profile aria-label="Close profile">×</button>
-          <div class="profile-avatar" aria-hidden="true">👽</div>
-          <span class="kicker">WELCOME TO MY LEARNING SPACE</span>
-          <h2 id="profile-title">👽 RANJIT SHREE 💎</h2>
-          <p>Learn new skills, explore the 20 main categories, and save the topics you want to study next.</p>
-          <div class="profile-actions">
-            <a class="button button-primary" href="#categories" data-profile-categories>Explore categories <span>→</span></a>
-            <a class="button button-secondary" href="#saved-category-list" data-profile-saved>My learning list</a>
-          </div>
-        </section>
-      </div>
     </main>
 
     <footer>
       <div class="container footer-inner">
         <div class="brand">
-          <button class="brand-mark" type="button" data-open-profile aria-label="Open Ranjit Shree profile">&lt;/&gt;</button>
+          <button class="brand-mark" type="button" data-open-profile aria-label="Show Ranjit Shree name" aria-expanded="false">&lt;/&gt;</button>
+          <span class="profile-popover" hidden>&quot;👽 RANJIT SHREE 💎&quot;</span>
           <a class="brand-name" href="#top">KANNADA <strong>HACKTHON</strong></a>
         </div>
         <p>ಕನ್ನಡದಲ್ಲಿ ಕಲಿಯಿರಿ · Learn. Build. Grow.</p>
@@ -297,6 +286,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=learning-tools-20261203"></script>
+    <script src="script.js?v=ranjit-name-popover-20261203"></script>
   </body>
 </html>

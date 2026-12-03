@@ -7,6 +7,7 @@ const savedCategoryCount = document.querySelector("#saved-category-count");
 const resourceGrid = document.querySelector("#resource-grid");
 const projectGrid = document.querySelector("#project-grid");
 const categoryDialog = document.querySelector("#category-dialog");
+const projectDialog = document.querySelector("#project-dialog");
 const categoryDialogTopics = document.querySelector("#category-dialog-topics");
 const categorySaveStatus = document.querySelector("#category-save-status");
 
@@ -45,16 +46,86 @@ const videoTopics = [
 ];
 
 const projects = [
-  ["Simple calculator", "C · Python", "Beginner", "Handle two numbers, operations and divide-by-zero safely."],
-  ["Quiz game", "Python · Logic", "Beginner", "Ask questions, check answers and keep a score."],
-  ["Student grade tracker", "Python · Data", "Beginner", "Enter marks, calculate averages and show grades."],
-  ["Portfolio website", "HTML · CSS", "Beginner", "Show your skills and projects in a responsive personal site."],
-  ["AI study planner", "Flask · SQLite · AI", "Intermediate", "Organize study sessions with a small web app."],
-  ["Chat or notes app", "API · Database", "Intermediate", "Build sign-in, save notes and retrieve them with an API."],
-  ["RAG chatbot", "Python · AI", "Advanced", "Answer questions using a collection of your own documents."],
-  ["Smart IoT monitor", "ESP32 · Sensors", "Advanced", "Collect sensor readings and display them on a dashboard."],
-  ["CI/CD cloud deployment", "Docker · GitHub Actions", "Advanced", "Test and deploy an application automatically."],
-  ["CTF challenges", "Cybersecurity · Legal labs", "Intermediate", "Practice defensive security skills in authorized training labs."]
+  {
+    name: "Simple calculator", category: "C · Python", level: "Beginner",
+    description: "Handle two numbers, operations and divide-by-zero safely.",
+    points: ["Read two numbers and an operator.", "Validate the input and handle division by zero.", "Calculate the answer and display it clearly."],
+    flow: ["Enter numbers", "Choose operation", "Calculate safely", "Show result"],
+    videoQuery: "simple calculator project C Python Kannada tutorial",
+    docs: [{ label: "Python tutorial", url: "https://docs.python.org/3/tutorial/" }, { label: "Programiz C guide", url: "https://www.programiz.com/c-programming" }]
+  },
+  {
+    name: "Quiz game", category: "Python · Logic", level: "Beginner",
+    description: "Ask questions, check answers and keep a score.",
+    points: ["Prepare questions and correct answers.", "Show one question at a time and accept an answer.", "Give feedback and show the final score."],
+    flow: ["Load questions", "Ask question", "Check answer", "Show score"],
+    videoQuery: "Python quiz game project Kannada tutorial",
+    docs: [{ label: "Python control flow", url: "https://docs.python.org/3/tutorial/controlflow.html" }, { label: "Python data structures", url: "https://docs.python.org/3/tutorial/datastructures.html" }]
+  },
+  {
+    name: "Student grade tracker", category: "Python · Data", level: "Beginner",
+    description: "Enter marks, calculate averages and show grades.",
+    points: ["Collect student names and marks.", "Validate marks and calculate each average.", "Assign a grade and save a simple report."],
+    flow: ["Enter marks", "Validate data", "Calculate average", "Assign grade"],
+    videoQuery: "Python student grade tracker project Kannada",
+    docs: [{ label: "Python tutorial", url: "https://docs.python.org/3/tutorial/" }, { label: "SQLite quick start", url: "https://www.sqlite.org/quickstart.html" }]
+  },
+  {
+    name: "Portfolio website", category: "HTML · CSS", level: "Beginner",
+    description: "Show your skills and projects in a responsive personal site.",
+    points: ["Plan an about, skills and projects section.", "Build responsive pages with semantic HTML and CSS.", "Publish the finished portfolio and test its links."],
+    flow: ["Plan content", "Build sections", "Style for mobile", "Publish site"],
+    videoQuery: "personal portfolio website HTML CSS Kannada tutorial",
+    docs: [{ label: "MDN web development", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development" }, { label: "GitHub Pages", url: "https://docs.github.com/en/pages" }]
+  },
+  {
+    name: "AI study planner", category: "Flask · SQLite · AI", level: "Intermediate",
+    description: "Organize study sessions with a small web app.",
+    points: ["Collect subjects, deadlines and available study time.", "Create a weekly plan and let the learner adjust it.", "Save the plan and optionally add an AI suggestion step."],
+    flow: ["Enter study goals", "Build weekly plan", "Review suggestions", "Save schedule"],
+    videoQuery: "Flask AI study planner project tutorial Kannada",
+    docs: [{ label: "Flask quickstart", url: "https://flask.palletsprojects.com/en/stable/quickstart/" }, { label: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course" }]
+  },
+  {
+    name: "Chat or notes app", category: "API · Database", level: "Intermediate",
+    description: "Build sign-in, save notes and retrieve them with an API.",
+    points: ["Design the note fields and user flow.", "Create API routes to add, list and update notes.", "Store data safely and test each route."],
+    flow: ["Sign in", "Write a note", "Save through API", "Retrieve notes"],
+    videoQuery: "Flask notes app REST API database Kannada tutorial",
+    docs: [{ label: "Flask quickstart", url: "https://flask.palletsprojects.com/en/stable/quickstart/" }, { label: "SQLite documentation", url: "https://www.sqlite.org/docs.html" }]
+  },
+  {
+    name: "RAG chatbot", category: "Python · AI", level: "Advanced",
+    description: "Answer questions using a collection of your own documents.",
+    points: ["Load documents and split them into useful chunks.", "Create embeddings and retrieve relevant passages.", "Generate an answer grounded in the retrieved context."],
+    flow: ["Add documents", "Split and embed", "Retrieve context", "Answer with sources"],
+    videoQuery: "RAG chatbot project retrieval augmented generation Kannada",
+    docs: [{ label: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course" }, { label: "Hugging Face documentation", url: "https://huggingface.co/docs" }]
+  },
+  {
+    name: "Smart IoT monitor", category: "ESP32 · Sensors", level: "Advanced",
+    description: "Collect sensor readings and display them on a dashboard.",
+    points: ["Read a sensor value from an ESP32 or similar board.", "Send measurements to a broker using MQTT.", "Display recent readings and mark offline devices."],
+    flow: ["Read sensors", "Send MQTT data", "Process readings", "Update dashboard"],
+    videoQuery: "ESP32 IoT MQTT sensor dashboard project Kannada",
+    docs: [{ label: "ESP-IDF programming guide", url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/" }, { label: "MQTT overview", url: "https://mqtt.org/" }]
+  },
+  {
+    name: "CI/CD cloud deployment", category: "Docker · GitHub Actions", level: "Advanced",
+    description: "Test and deploy an application automatically.",
+    points: ["Create a small app and add an automated test.", "Build a workflow that runs on each code push.", "Deploy only when the build and tests pass."],
+    flow: ["Push a commit", "Run tests", "Build application", "Deploy release"],
+    videoQuery: "GitHub Actions Docker CI CD deployment tutorial Kannada",
+    docs: [{ label: "GitHub Actions quickstart", url: "https://docs.github.com/en/actions/writing-workflows/quickstart" }, { label: "Docker getting started", url: "https://docs.docker.com/get-started/" }]
+  },
+  {
+    name: "CTF challenges", category: "Cybersecurity · Legal labs", level: "Intermediate",
+    description: "Practice defensive security skills in authorized training labs.",
+    points: ["Choose a beginner challenge in an authorized lab.", "Inspect the clues and test one hypothesis at a time.", "Write down the fix and the lesson learned."],
+    flow: ["Choose safe lab", "Inspect challenge", "Test a hypothesis", "Document the fix"],
+    videoQuery: "beginner CTF cybersecurity walkthrough picoCTF",
+    docs: [{ label: "picoCTF practice", url: "https://picoctf.org/" }, { label: "OWASP Juice Shop", url: "https://owasp.org/www-project-juice-shop/" }]
+  }
 ];
 
 const learningLinkByTopic = [
@@ -217,7 +288,7 @@ function updateSaveButton() {
 
 function closeDialog(dialog) {
   dialog.hidden = true;
-  if (categoryDialog.hidden) {
+  if (categoryDialog.hidden && projectDialog.hidden) {
     document.body.classList.remove("dialog-open");
     if (lastDialogTrigger && document.contains(lastDialogTrigger)) lastDialogTrigger.focus();
   }
@@ -239,7 +310,7 @@ function renderResources() {
 }
 
 function renderProjects() {
-  projectGrid.innerHTML = projects.map(([name, category, level, description], index) => `
+  projectGrid.innerHTML = projects.map((project, index) => `
     <article class="project-card">
       <div class="project-preview ${index % 3 === 1 ? "alt" : index % 3 === 2 ? "dark" : ""}">
         <div class="preview-ui" aria-hidden="true">
@@ -248,14 +319,48 @@ function renderProjects() {
       </div>
       <div class="project-info">
         <div>
-          <h3>${escapeHTML(name)}</h3>
-          <p>${escapeHTML(category)} · ${escapeHTML(level)}</p>
-          <p class="project-description">${escapeHTML(description)}</p>
+          <h3>${escapeHTML(project.name)}</h3>
+          <p>${escapeHTML(project.category)} · ${escapeHTML(project.level)}</p>
+          <p class="project-description">${escapeHTML(project.description)}</p>
         </div>
-        <a aria-label="Find tutorials for ${escapeHTML(name)}" href="https://www.google.com/search?q=${encodeURIComponent(`${name} beginner project tutorial`)}" target="_blank" rel="noopener noreferrer">↗</a>
+        <button class="project-guide-button" type="button" data-open-project="${index}" aria-label="Open ${escapeHTML(project.name)} project tool">Open tool <span aria-hidden="true">→</span></button>
       </div>
     </article>
   `).join("");
+}
+
+function showProjectGuide(project, trigger) {
+  lastDialogTrigger = trigger;
+  document.querySelector("#project-dialog-title").textContent = project.name;
+  document.querySelector("#project-dialog-intro").textContent = `${project.description} Follow the main points, then use the grouped resources to keep learning.`;
+  document.querySelector("#project-guide-points").innerHTML = project.points
+    .map((point) => `<li>${escapeHTML(point)}</li>`)
+    .join("");
+
+  const diagram = document.querySelector("#project-diagram");
+  diagram.setAttribute("role", "img");
+  diagram.setAttribute("aria-label", `Project flow: ${project.flow.join(" → ")}`);
+  diagram.innerHTML = project.flow.map((step, index) => `
+    <div class="diagram-node">
+      <span>${String(index + 1).padStart(2, "0")}</span>
+      <strong>${escapeHTML(step)}</strong>
+    </div>
+  `).join("");
+
+  document.querySelector("#project-video-links").innerHTML = `
+    <a class="project-resource-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(project.videoQuery)}" target="_blank" rel="noopener noreferrer">Search Kannada video tutorials ↗</a>
+  `;
+  document.querySelector("#project-doc-links").innerHTML = project.docs
+    .map((source) => `<a class="project-resource-link" href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} ↗</a>`)
+    .join("");
+  const repositorySearch = `https://github.com/search?q=${encodeURIComponent(`${project.name} ${project.category}`)}&type=repositories`;
+  document.querySelector("#project-source-links").innerHTML = `
+    <a class="project-resource-link" href="${repositorySearch}" target="_blank" rel="noopener noreferrer">Browse matching GitHub repositories ↗</a>
+  `;
+
+  projectDialog.hidden = false;
+  document.body.classList.add("dialog-open");
+  projectDialog.querySelector("[data-close-project]").focus();
 }
 
 renderResources();
@@ -374,6 +479,19 @@ categoryDialog.addEventListener("click", (event) => {
   }
 });
 
+projectGrid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-open-project]");
+  if (!button) return;
+  const project = projects[Number(button.dataset.openProject)];
+  if (project) showProjectGuide(project, button);
+});
+
+projectDialog.addEventListener("click", (event) => {
+  if (event.target === projectDialog || event.target.closest("[data-close-project]")) {
+    closeDialog(projectDialog);
+  }
+});
+
 function closeProfilePopovers() {
   document.querySelectorAll(".profile-popover:not([hidden])").forEach((popover) => {
     popover.hidden = true;
@@ -401,6 +519,7 @@ document.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (!categoryDialog.hidden) closeDialog(categoryDialog);
+    if (!projectDialog.hidden) closeDialog(projectDialog);
     closeProfilePopovers();
   }
 });

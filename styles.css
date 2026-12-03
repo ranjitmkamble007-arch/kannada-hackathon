@@ -128,6 +128,21 @@ body.dark {
 .modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
 .modal-footer p { margin: 0; color: var(--muted); font-size: 11px; }
 .modal-footer .button { height: 44px; cursor: pointer; font-family: inherit; }
+.project-guide-panel { display: flex; flex-direction: column; overflow-y: auto; padding: 24px; }
+.project-guide-content { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 12px; }
+.guide-section, .project-resource-group { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.guide-section h3, .project-resource-group h3 { margin: 5px 0 12px; font-size: 15px; }
+.guide-section ol { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.75; }
+.project-diagram { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.diagram-node { min-width: 0; min-height: 76px; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 10px; border: 1px solid #dcd5ef; border-radius: 8px; background: var(--surface); }
+.diagram-node:not(:last-child)::after { content: "→"; position: absolute; z-index: 1; top: 50%; right: -12px; color: var(--purple); font-size: 15px; font-weight: 800; transform: translateY(-50%); }
+.diagram-node > span { color: var(--purple); font-size: 9px; font-weight: 800; }
+.diagram-node strong { font-size: 10px; line-height: 1.4; }
+.project-resource-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.project-resource-group h3 { min-height: 36px; }
+.project-resource-group > div { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+.project-resource-link { color: var(--purple); font-size: 11px; font-weight: 800; line-height: 1.5; text-decoration: none; }
+.project-resource-link:hover { text-decoration: underline; }
 body.dialog-open { overflow: hidden; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 38px; }
 .section-heading h2 { margin: 10px 0 0; font-size: 42px; line-height: 1.12; letter-spacing: -2px; }
@@ -205,11 +220,12 @@ body.dialog-open { overflow: hidden; }
 .preview-ui span:nth-child(3) { width: 75%; }
 .preview-ui span:nth-child(4) { width: 55%; }
 .project-card.dark .preview-ui { background: #e8eaf3; }
-.project-info { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; }
+.project-info { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 20px; }
 .project-info h3 { margin: 0 0 4px; font-size: 15px; }
 .project-info p { margin: 0; color: var(--muted); font-size: 10px; }
 .project-info .project-description { margin-top: 8px; font-size: 11px; line-height: 1.5; }
-.project-info > a { flex: 0 0 auto; margin-left: 10px; color: var(--purple); font-size: 18px; text-decoration: none; }
+.project-guide-button { border: 0; border-radius: 6px; padding: 8px 10px; background: var(--purple); color: #fff; font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
+.project-guide-button span { margin-left: 4px; }
 .library-section { padding-top: 10px; background: var(--surface-soft); }
 .library-card { padding: 32px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .library-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -279,6 +295,11 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
   .library-details iframe { min-height: 520px; height: 70vh; }
   .modal-overlay { padding: 10px; }
   .category-dialog-panel { max-height: 94vh; padding: 18px; }
+  .project-guide-panel { max-height: 94vh; padding: 18px; }
+  .project-guide-content, .project-resource-groups { grid-template-columns: 1fr; }
+  .project-diagram { grid-template-columns: 1fr; gap: 14px; }
+  .diagram-node:not(:last-child)::after { content: "↓"; top: auto; right: auto; bottom: -16px; left: 50%; transform: translateX(-50%); }
+  .project-resource-group h3 { min-height: 0; }
   .modal-header h2 { font-size: 22px; }
   .modal-topic-list { grid-template-columns: 1fr; }
   .modal-footer { align-items: flex-start; flex-direction: column; }

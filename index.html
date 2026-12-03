@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=hero-code-removed-20261203" />
+    <link rel="stylesheet" href="styles.css?v=project-guides-20261203" />
   </head>
   <body>
     <header class="nav-wrap">
@@ -212,6 +212,7 @@
             <span class="kicker">PROJECT GALLERY</span>
             <h2>Build projects that make your skills real.</h2>
           </div>
+          <p>Open any project tool for its key steps, flow diagram, video tutorials and separated source links.</p>
         </div>
         <div class="project-grid" id="project-grid"></div>
       </section>
@@ -259,6 +260,45 @@
         </section>
       </div>
 
+      <div class="modal-overlay" id="project-dialog" hidden>
+        <section class="modal-panel project-guide-panel" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
+          <header class="modal-header">
+            <div>
+              <span class="kicker">PROJECT TOOL</span>
+              <h2 id="project-dialog-title"></h2>
+            </div>
+            <button class="modal-close" type="button" data-close-project aria-label="Close project tool">×</button>
+          </header>
+          <p class="modal-intro" id="project-dialog-intro"></p>
+          <div class="project-guide-content">
+            <section class="guide-section">
+              <span class="kicker">BUILD IT STEP BY STEP</span>
+              <h3>Main points</h3>
+              <ol id="project-guide-points"></ol>
+            </section>
+            <section class="guide-section">
+              <span class="kicker">HOW THE PARTS CONNECT</span>
+              <h3>Project flow diagram</h3>
+              <div class="project-diagram" id="project-diagram"></div>
+            </section>
+          </div>
+          <div class="project-resource-groups">
+            <section class="project-resource-group">
+              <h3>Video tutorials</h3>
+              <div id="project-video-links"></div>
+            </section>
+            <section class="project-resource-group">
+              <h3>Documentation and learning sources</h3>
+              <div id="project-doc-links"></div>
+            </section>
+            <section class="project-resource-group">
+              <h3>Example source repositories</h3>
+              <div id="project-source-links"></div>
+            </section>
+          </div>
+        </section>
+      </div>
+
     </main>
 
     <footer>
@@ -273,6 +313,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=hero-code-removed-20261203"></script>
+    <script src="script.js?v=project-guides-20261203"></script>
   </body>
 </html>

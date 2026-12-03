@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="description" content="A practical, Kannada-first coding learning roadmap." />
+    <title>Kannada Hackathon - Learn, build, grow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav-wrap">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Kannada Hackathon home">
+          <span class="brand-mark">&lt;/&gt;</span>
+          <span>Kannada <strong>Hackathon</strong></span>
+        </a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a class="active" href="#roadmap">Roadmap</a>
+          <a href="#paths">Learning paths</a>
+          <a href="#practice">Practice</a>
+          <a href="#projects">Projects</a>
+        </div>
+        <button class="theme-button" type="button" aria-label="Switch theme">
+          <span class="theme-icon">☾</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero container">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Kannada-first tech education</div>
+          <h1>Turn curiosity into <em>career-ready skills.</em></h1>
+          <p class="hero-lead">A clear, practical learning roadmap for coding, computer science, AI and software development - explained in a language you understand.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#roadmap">Start your roadmap <span>→</span></a>
+            <a class="button button-secondary" href="#paths">Explore courses</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatars" aria-hidden="true">
+              <span>RK</span><span>AM</span><span>SK</span><span>+</span>
+            </div>
+            <p><strong>Built for beginners</strong><br />No experience required</p>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Roadmap preview">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="code-window">
+            <div class="window-bar">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <span>roadmap.py</span>
+              <b>●</b>
+            </div>
+            <pre><code><span class="code-purple">def</span> <span class="code-blue">grow</span>(you):
+  foundation = <span class="code-yellow">"learn"</span>
+  practice = <span class="code-yellow">"build"</span>
+  future = <span class="code-yellow">"create"</span>
+
+  <span class="code-purple">while</span> you.dream:
+    you.apply(foundation)
+    you.build(practice)
+
+  <span class="code-purple">return</span> future</code></pre>
+            <div class="terminal-line"><span>→</span> Ready for next step...</div>
+          </div>
+          <div class="floating-card card-python"><b>Python</b><span>Beginner friendly</span></div>
+          <div class="floating-card card-c"><b>C</b><span>Core foundations</span></div>
+          <div class="floating-card card-ai"><b>AI</b><span>Future ready</span></div>
+        </div>
+      </section>
+
+      <section class="stats-bar container" aria-label="Platform highlights">
+        <div><strong>30+</strong><span>Core topics</span></div>
+        <div><strong>4 years</strong><span>Clear roadmap</span></div>
+        <div><strong>100%</strong><span>Project-based</span></div>
+        <div><strong>Free</strong><span>Open learning</span></div>
+      </section>
+
+      <section class="section container" id="roadmap">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">THE 4-YEAR JOURNEY</span>
+            <h2>One clear path from beginner to builder.</h2>
+          </div>
+          <p>Follow a structured progression. Master the fundamentals, build real projects and specialize in the technology you love.</p>
+        </div>
+        <div class="roadmap-grid">
+          <article class="year-card">
+            <div class="year-top"><span>01</span><div class="year-icon">⌨</div></div>
+            <h3>Foundation</h3>
+            <p class="year-meta">YEAR 1 · START HERE</p>
+            <ul>
+              <li>Computer fundamentals</li>
+              <li>C and Python</li>
+              <li>Math and logic</li>
+              <li>Git, Linux and SQL</li>
+            </ul>
+            <button class="year-link" type="button" data-filter="foundation">View foundation <span>→</span></button>
+          </article>
+          <article class="year-card">
+            <div class="year-top"><span>02</span><div class="year-icon">⚙</div></div>
+            <h3>Core Computer Science</h3>
+            <p class="year-meta">YEAR 2 · BUILD THE CORE</p>
+            <ul>
+              <li>Data structures</li>
+              <li>Algorithms and OOP</li>
+              <li>Web development</li>
+              <li>Operating systems</li>
+            </ul>
+            <button class="year-link" type="button" data-filter="core">View core skills <span>→</span></button>
+          </article>
+          <article class="year-card featured">
+            <div class="popular">MOST POPULAR</div>
+            <div class="year-top"><span>03</span><div class="year-icon">✦</div></div>
+            <h3>Choose a Specialization</h3>
+            <p class="year-meta">YEAR 3 · GO DEEP</p>
+            <ul>
+              <li>AI and Machine Learning</li>
+              <li>Cloud and DevOps</li>
+              <li>Cybersecurity</li>
+              <li>Data Science and IoT</li>
+            </ul>
+            <button class="year-link" type="button" data-filter="advanced">Explore specializations <span>→</span></button>
+          </article>
+          <article class="year-card">
+            <div class="year-top"><span>04</span><div class="year-icon">↗</div></div>
+            <h3>Industry Ready</h3>
+            <p class="year-meta">YEAR 4 · LAUNCH</p>
+            <ul>
+              <li>System design</li>
+              <li>Open-source work</li>
+              <li>Internships and portfolio</li>
+              <li>Interview preparation</li>
+            </ul>
+            <button class="year-link" type="button" data-filter="career">View career track <span>→</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section paths-section" id="paths">
+        <div class="container">
+          <div class="section-heading compact">
+            <div>
+              <span class="kicker">CHOOSE YOUR DIRECTION</span>
+              <h2>Popular learning paths</h2>
+            </div>
+            <div class="search-box">
+              <span>⌕</span>
+              <input id="topic-search" type="search" placeholder="Search a topic..." aria-label="Search topics" />
+            </div>
+          </div>
+          <div class="filter-pills" aria-label="Filter learning paths">
+            <button class="selected" type="button" data-topic="all">All topics</button>
+            <button type="button" data-topic="foundation">Foundation</button>
+            <button type="button" data-topic="core">Core CS</button>
+            <button type="button" data-topic="advanced">Advanced</button>
+          </div>
+          <div class="topic-grid" id="topic-grid"></div>
+        </div>
+      </section>
+
+      <section class="section container" id="practice">
+        <div class="practice-panel">
+          <div class="practice-copy">
+            <span class="kicker">LEARN BY DOING</span>
+            <h2>Practice. Build. Improve.</h2>
+            <p>Turn theory into confidence with focused exercises, real code and portfolio projects.</p>
+            <a class="button button-primary" href="#projects">Explore project ideas <span>→</span></a>
+          </div>
+          <div class="practice-demo">
+            <div class="demo-head"><span>Practice 01</span><b>C++ / Python</b></div>
+            <h3>Find the largest number</h3>
+            <p>Write a program that takes three numbers and prints the largest value.</p>
+            <div class="code-demo"><span>1</span><code>a, b, c = map(int, input().split())<br />print(max(a, b, c))</code></div>
+            <button class="run-button" type="button" id="run-example">▶ Run example</button>
+            <div class="demo-output" id="demo-output">Output: <strong>95</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="projects">
+        <div class="section-heading compact">
+          <div>
+            <span class="kicker">PROJECT GALLERY</span>
+            <h2>Build something worth sharing.</h2>
+          </div>
+        </div>
+        <div class="project-grid" id="project-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <a class="brand" href="#top"><span class="brand-mark">&lt;/&gt;</span><span>Kannada <strong>Hackathon</strong></span></a>
+        <p>Learn. Build. Grow.</p>
+        <a href="#top" class="back-top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

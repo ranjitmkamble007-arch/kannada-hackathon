@@ -1,10 +1,33 @@
 const topicGrid = document.querySelector("#topic-grid");
 const topicStatus = document.querySelector("#topic-status");
 const searchInput = document.querySelector("#topic-search");
+const categoryGrid = document.querySelector("#category-grid");
 const resourceGrid = document.querySelector("#resource-grid");
 const projectGrid = document.querySelector("#project-grid");
 
 const topicLabels = ["Beginner", "Intermediate", "Advanced"];
+const mainCategories = [
+  { title: "Computer fundamentals", icon: "01", topics: ["Computer Fundamentals", "Computer Architecture", "Digital Electronics"] },
+  { title: "C programming", icon: "02", topics: ["Programming in C"] },
+  { title: "Python programming", icon: "03", topics: ["Programming in Python"] },
+  { title: "Java, C++ and Rust", icon: "04", topics: ["Java Programming", "C++ Programming", "Rust and Systems Programming", "Object-Oriented Programming"] },
+  { title: "Math and logic", icon: "05", topics: ["Math and Logic", "Discrete Mathematics", "Problem Solving and Logic Building"] },
+  { title: "Git and open source", icon: "06", topics: ["Git and GitHub", "Open Source and Portfolio"] },
+  { title: "Linux and operating systems", icon: "07", topics: ["Linux and Command Line", "Operating System Concepts"] },
+  { title: "Databases and SQL", icon: "08", topics: ["Databases and SQL", "DBMS Concepts"] },
+  { title: "Networks and internet", icon: "09", topics: ["Networking Basics", "Computer Networks", "5G and Next-Gen Networks"] },
+  { title: "Web and backend", icon: "10", topics: ["Web Development", "APIs and Backend"] },
+  { title: "Algorithms and practice", icon: "11", topics: ["Data Structures and Algorithms", "Competitive Programming", "Debugging and Testing"] },
+  { title: "Mobile app development", icon: "12", topics: ["Mobile App Development"] },
+  { title: "Artificial intelligence", icon: "13", topics: ["AI and Machine Learning", "Generative AI and LLMs", "Computer Vision", "Natural Language Processing", "Reinforcement Learning", "MLOps", "Edge AI and TinyML", "Prompt Engineering"] },
+  { title: "Data science and analytics", icon: "14", topics: ["Data Science and Big Data", "Excel and Data Analysis", "Data Engineering"] },
+  { title: "Cloud and DevOps", icon: "15", topics: ["Cloud Computing", "DevOps, Docker and CI/CD", "Cloud Security", "Microservices and Kubernetes"] },
+  { title: "Cybersecurity and safety", icon: "16", topics: ["Cyber Safety", "Cybersecurity and Ethical Hacking"] },
+  { title: "IoT and robotics", icon: "17", topics: ["IoT and Embedded Systems", "Robotics and Automation"] },
+  { title: "Games and spatial tech", icon: "18", topics: ["Game Development", "AR / VR and Spatial Computing"] },
+  { title: "Blockchain and quantum", icon: "19", topics: ["Blockchain and Web3", "Quantum Computing"] },
+  { title: "Career and professional skills", icon: "20", topics: ["Communication and Teamwork", "System Design", "Software Engineering and Agile", "Aptitude and Reasoning", "Time Management and Study Skills", "English and Technical Writing", "Software Testing", "Resume, LinkedIn and Portfolio", "Interview Preparation", "Internships and Career Roadmap"] }
+];
 const videoTopics = [
   { title: "C programming", query: "C programming full course Kannada", source: "Programiz C tutorial", url: "https://www.programiz.com/c-programming" },
   { title: "Python programming", query: "Python programming full course Kannada", source: "Python official tutorial", url: "https://docs.python.org/3/tutorial/" },
@@ -62,10 +85,11 @@ function getLearningURL(topic) {
   return `https://www.google.com/search?q=${encodeURIComponent(`${topic} official documentation free course`)}`;
 }
 
-function renderTopics(topics, filter = "all", search = "") {
+function renderTopics(topics, filter = "all", search = "", selectedNames = null, categoryTitle = "") {
   const query = search.trim().toLowerCase();
   const filtered = topics.filter((topic) =>
     (filter === "all" || String(topic.level) === filter) &&
+    (!selectedNames || selectedNames.includes(topic.name)) &&
     (!query || `${topic.name} ${topic.description} ${topic.tools.join(" ")} ${topic.project}`.toLowerCase().includes(query))
   );
 
@@ -100,8 +124,21 @@ function renderTopics(topics, filter = "all", search = "") {
   }).join("");
 
   topicStatus.textContent = filtered.length
-    ? `Showing ${filtered.length} of ${topics.length} topics`
+    ? `Showing ${filtered.length} of ${topics.length} topics${categoryTitle ? ` in ${categoryTitle}` : ""}`
     : "No topics match your search. Try another word or choose a different level.";
+}
+
+function renderCategories(topics) {
+  categoryGrid.innerHTML = mainCategories.map((category, index) => {
+    const count = category.topics.filter((name) => topics.some((topic) => topic.name === name)).length;
+    return `
+      <button class="category-card" type="button" data-category-index="${index}" aria-label="Show ${escapeHTML(category.title)} topics" aria-pressed="false">
+        <span class="category-number">${category.icon}</span>
+        <span class="category-title">${escapeHTML(category.title)}</span>
+        <span class="category-count">${count} ${count === 1 ? "topic" : "topics"} <b>→</b></span>
+      </button>
+    `;
+  }).join("");
 }
 
 function renderResources() {
@@ -141,6 +178,8 @@ function renderProjects() {
 
 renderResources();
 renderProjects();
+let activeLevel = "all";
+let activeCategory = null;
 
 fetch("topics.json")
   .then((response) => {
@@ -150,6 +189,7 @@ fetch("topics.json")
   .then((topics) => {
     if (!Array.isArray(topics) || topics.length === 0) throw new Error("The topic list is empty.");
     window.roadmapTopics = topics;
+    renderCategories(topics);
     renderTopics(topics);
   })
   .catch((error) => {
@@ -160,24 +200,59 @@ document.querySelectorAll(".filter-pills button").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".filter-pills button").forEach((item) => item.classList.remove("selected"));
     button.classList.add("selected");
-    if (window.roadmapTopics) renderTopics(window.roadmapTopics, button.dataset.topic, searchInput.value);
+    categoryGrid.querySelectorAll(".category-card").forEach((item) => {
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
+    });
+    activeLevel = button.dataset.topic;
+    activeCategory = null;
+    if (window.roadmapTopics) renderTopics(window.roadmapTopics, activeLevel, searchInput.value);
   });
 });
 
 searchInput.addEventListener("input", () => {
   if (!window.roadmapTopics) return;
-  const active = document.querySelector(".filter-pills button.selected");
-  renderTopics(window.roadmapTopics, active.dataset.topic, searchInput.value);
+  renderTopics(
+    window.roadmapTopics,
+    activeLevel,
+    searchInput.value,
+    activeCategory ? activeCategory.topics : null,
+    activeCategory ? activeCategory.title : ""
+  );
+});
+
+categoryGrid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-category-index]");
+  if (!button || !window.roadmapTopics) return;
+  activeCategory = mainCategories[Number(button.dataset.categoryIndex)];
+  activeLevel = "all";
+  searchInput.value = "";
+  categoryGrid.querySelectorAll(".category-card").forEach((item) => {
+    const selected = item === button;
+    item.classList.toggle("active", selected);
+    item.setAttribute("aria-pressed", String(selected));
+  });
+  document.querySelectorAll(".filter-pills button").forEach((item) => {
+    item.classList.toggle("selected", item.dataset.topic === "all");
+  });
+  renderTopics(window.roadmapTopics, activeLevel, "", activeCategory.topics, activeCategory.title);
+  document.querySelector("#paths").scrollIntoView({ behavior: "smooth" });
 });
 
 document.querySelectorAll(".year-link").forEach((button) => {
   button.addEventListener("click", () => {
-    const mapped = ["0", "1", "2"].includes(button.dataset.filter) ? button.dataset.filter : "all";
+    activeLevel = ["0", "1", "2"].includes(button.dataset.filter) ? button.dataset.filter : "all";
+    activeCategory = null;
+    searchInput.value = "";
+    categoryGrid.querySelectorAll(".category-card").forEach((item) => {
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
+    });
     document.querySelector("#paths").scrollIntoView({ behavior: "smooth" });
     document.querySelectorAll(".filter-pills button").forEach((item) => {
-      item.classList.toggle("selected", item.dataset.topic === mapped);
+      item.classList.toggle("selected", item.dataset.topic === activeLevel);
     });
-    if (window.roadmapTopics) renderTopics(window.roadmapTopics, mapped);
+    if (window.roadmapTopics) renderTopics(window.roadmapTopics, activeLevel);
   });
 });
 

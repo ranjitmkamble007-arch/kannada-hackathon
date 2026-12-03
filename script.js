@@ -2,8 +2,14 @@ const topicGrid = document.querySelector("#topic-grid");
 const topicStatus = document.querySelector("#topic-status");
 const searchInput = document.querySelector("#topic-search");
 const categoryGrid = document.querySelector("#category-grid");
+const savedCategoryList = document.querySelector("#saved-category-list");
+const savedCategoryCount = document.querySelector("#saved-category-count");
 const resourceGrid = document.querySelector("#resource-grid");
 const projectGrid = document.querySelector("#project-grid");
+const categoryDialog = document.querySelector("#category-dialog");
+const profileDialog = document.querySelector("#profile-dialog");
+const categoryDialogTopics = document.querySelector("#category-dialog-topics");
+const categorySaveStatus = document.querySelector("#category-save-status");
 
 const topicLabels = ["Beginner", "Intermediate", "Advanced"];
 const mainCategories = [
@@ -66,6 +72,21 @@ const learningLinkByTopic = [
   [/cloud computing/i, "https://cloud.google.com/learn"],
   [/computer science/i, "https://cs50.harvard.edu/x/"]
 ];
+
+function loadSavedCategories() {
+  try {
+    const stored = JSON.parse(localStorage.getItem("kh-saved-categories") || "[]");
+    return new Set(Array.isArray(stored)
+      ? stored.filter((title) => mainCategories.some((category) => category.title === title))
+      : []);
+  } catch {
+    return new Set();
+  }
+}
+
+let savedCategoryTitles = loadSavedCategories();
+let activeDialogCategory = null;
+let lastDialogTrigger = null;
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;",
@@ -141,6 +162,68 @@ function renderCategories(topics) {
   }).join("");
 }
 
+function renderSavedCategories() {
+  const saved = mainCategories
+    .map((category, index) => ({ category, index }))
+    .filter(({ category }) => savedCategoryTitles.has(category.title));
+  savedCategoryCount.textContent = `${saved.length} saved`;
+  savedCategoryList.innerHTML = saved.length
+    ? saved.map(({ category, index }) => `
+      <span class="saved-category">
+        <button class="saved-category-open" type="button" data-open-category="${index}">${escapeHTML(category.title)}</button>
+        <button class="saved-category-remove" type="button" data-remove-category="${index}" aria-label="Remove ${escapeHTML(category.title)} from my learning list">×</button>
+      </span>
+    `).join("")
+    : '<p class="saved-empty">Add a category to keep your next learning goals here.</p>';
+}
+
+function showCategoryDialog(category, trigger) {
+  if (!window.roadmapTopics) return;
+  activeDialogCategory = category;
+  lastDialogTrigger = trigger;
+  document.querySelector("#category-dialog-title").textContent = category.title;
+  document.querySelector("#category-dialog-intro").textContent =
+    `${category.topics.length} learning ${category.topics.length === 1 ? "topic" : "topics"} with study points, tools, projects, videos and free learning links.`;
+  categoryDialogTopics.innerHTML = window.roadmapTopics
+    .filter((topic) => category.topics.includes(topic.name))
+    .map((topic) => `
+      <article class="modal-topic">
+        <div class="modal-topic-head">
+          <h3>${escapeHTML(topic.name)}</h3>
+          <span class="modal-topic-level">${topicLabels[topic.level]}</span>
+        </div>
+        <p>${escapeHTML(topic.description)}</p>
+        <ol>${topic.steps.map((step) => `<li>${escapeHTML(step)}</li>`).join("")}</ol>
+        <p class="modal-topic-tools"><strong>Tools:</strong> ${topic.tools.map(escapeHTML).join(" · ")}</p>
+        <p class="modal-topic-project"><strong>Project:</strong> ${escapeHTML(topic.project)}</p>
+        <div class="modal-topic-links">
+          <a href="${getVideoURL(topic.name)}" target="_blank" rel="noopener noreferrer">Kannada videos ↗</a>
+          <a href="${getLearningURL(topic.name)}" target="_blank" rel="noopener noreferrer">Learning links ↗</a>
+        </div>
+      </article>
+    `).join("");
+  categorySaveStatus.textContent = "";
+  updateSaveButton();
+  categoryDialog.hidden = false;
+  document.body.classList.add("dialog-open");
+  categoryDialog.querySelector("[data-close-category]").focus();
+}
+
+function updateSaveButton() {
+  const isSaved = activeDialogCategory && savedCategoryTitles.has(activeDialogCategory.title);
+  document.querySelector("#save-category-button").textContent = isSaved
+    ? "✓ Added to my learning list · Remove"
+    : "＋ Add to my learning list";
+}
+
+function closeDialog(dialog) {
+  dialog.hidden = true;
+  if (categoryDialog.hidden && profileDialog.hidden) {
+    document.body.classList.remove("dialog-open");
+    if (lastDialogTrigger && document.contains(lastDialogTrigger)) lastDialogTrigger.focus();
+  }
+}
+
 function renderResources() {
   resourceGrid.innerHTML = videoTopics.map((resource) => `
     <article class="resource-card">
@@ -178,6 +261,7 @@ function renderProjects() {
 
 renderResources();
 renderProjects();
+renderSavedCategories();
 let activeLevel = "all";
 let activeCategory = null;
 
@@ -224,7 +308,9 @@ searchInput.addEventListener("input", () => {
 categoryGrid.addEventListener("click", (event) => {
   const button = event.target.closest("[data-category-index]");
   if (!button || !window.roadmapTopics) return;
-  activeCategory = mainCategories[Number(button.dataset.categoryIndex)];
+  const category = mainCategories[Number(button.dataset.categoryIndex)];
+  if (!category) return;
+  activeCategory = category;
   activeLevel = "all";
   searchInput.value = "";
   categoryGrid.querySelectorAll(".category-card").forEach((item) => {
@@ -236,7 +322,83 @@ categoryGrid.addEventListener("click", (event) => {
     item.classList.toggle("selected", item.dataset.topic === "all");
   });
   renderTopics(window.roadmapTopics, activeLevel, "", activeCategory.topics, activeCategory.title);
-  document.querySelector("#paths").scrollIntoView({ behavior: "smooth" });
+  showCategoryDialog(activeCategory, button);
+});
+
+savedCategoryList.addEventListener("click", (event) => {
+  const removeButton = event.target.closest("[data-remove-category]");
+  if (removeButton) {
+    const category = mainCategories[Number(removeButton.dataset.removeCategory)];
+    if (!category) return;
+    const updated = new Set(savedCategoryTitles);
+    updated.delete(category.title);
+    try {
+      localStorage.setItem("kh-saved-categories", JSON.stringify([...updated]));
+      savedCategoryTitles = updated;
+      renderSavedCategories();
+      if (activeDialogCategory === category) updateSaveButton();
+    } catch {
+      categorySaveStatus.textContent = "Could not update your learning list in this browser.";
+    }
+    return;
+  }
+
+  const openButton = event.target.closest("[data-open-category]");
+  if (openButton) {
+    const category = mainCategories[Number(openButton.dataset.openCategory)];
+    if (category) showCategoryDialog(category, openButton);
+  }
+});
+
+document.querySelector("#save-category-button").addEventListener("click", () => {
+  if (!activeDialogCategory) return;
+  const updated = new Set(savedCategoryTitles);
+  const removing = updated.has(activeDialogCategory.title);
+  if (removing) updated.delete(activeDialogCategory.title);
+  else updated.add(activeDialogCategory.title);
+  try {
+    localStorage.setItem("kh-saved-categories", JSON.stringify([...updated]));
+    savedCategoryTitles = updated;
+    renderSavedCategories();
+    updateSaveButton();
+    categorySaveStatus.textContent = removing
+      ? "Removed from your learning list."
+      : "Added to your learning list on this device.";
+  } catch {
+    categorySaveStatus.textContent = "Could not save your learning list in this browser.";
+  }
+});
+
+categoryDialog.addEventListener("click", (event) => {
+  if (event.target === categoryDialog || event.target.closest("[data-close-category]")) {
+    closeDialog(categoryDialog);
+  }
+});
+
+document.querySelectorAll("[data-open-profile]").forEach((button) => {
+  button.addEventListener("click", () => {
+    lastDialogTrigger = button;
+    profileDialog.hidden = false;
+    document.body.classList.add("dialog-open");
+    profileDialog.querySelector("[data-close-profile]").focus();
+  });
+});
+
+profileDialog.addEventListener("click", (event) => {
+  if (event.target === profileDialog || event.target.closest("[data-close-profile]")) {
+    closeDialog(profileDialog);
+  }
+});
+
+profileDialog.querySelectorAll("[data-profile-categories], [data-profile-saved]").forEach((link) => {
+  link.addEventListener("click", () => closeDialog(profileDialog));
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    if (!categoryDialog.hidden) closeDialog(categoryDialog);
+    if (!profileDialog.hidden) closeDialog(profileDialog);
+  }
 });
 
 document.querySelectorAll(".year-link").forEach((button) => {

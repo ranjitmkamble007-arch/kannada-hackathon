@@ -7,9 +7,14 @@ const savedCategoryCount = document.querySelector("#saved-category-count");
 const resourceGrid = document.querySelector("#resource-grid");
 const projectGrid = document.querySelector("#project-grid");
 const categoryDialog = document.querySelector("#category-dialog");
+const allTopicsDialog = document.querySelector("#all-topics-dialog");
 const projectDialog = document.querySelector("#project-dialog");
 const categoryDialogTopics = document.querySelector("#category-dialog-topics");
 const categorySaveStatus = document.querySelector("#category-save-status");
+const allTopicsContent = document.querySelector("#all-topics-content");
+const allTopicsSearch = document.querySelector("#all-topics-search");
+const allTopicsStatus = document.querySelector("#all-topics-status");
+const openAllTopicsButton = document.querySelector("#open-all-topics");
 
 const topicLabels = ["Beginner", "Intermediate", "Advanced"];
 const mainCategories = [
@@ -176,6 +181,76 @@ function getLearningURL(topic) {
   return `https://www.google.com/search?q=${encodeURIComponent(`${topic} official documentation free course`)}`;
 }
 
+function renderAllTopics(topics) {
+  allTopicsContent.innerHTML = mainCategories.map((category, index) => {
+    const categoryTopics = topics.filter((topic) => category.topics.includes(topic.name));
+    const entries = categoryTopics.map((topic) => {
+      const searchableText = [
+        topic.name,
+        topic.description,
+        ...topic.steps,
+        ...topic.tools,
+        topic.project
+      ].join(" ").toLowerCase();
+      return `
+        <details class="all-topic-entry" data-topic-search="${escapeHTML(searchableText)}">
+          <summary>
+            <span>${escapeHTML(topic.name)}</span>
+            <span class="all-topic-level">${escapeHTML(topicLabels[topic.level] || "Learning")}</span>
+          </summary>
+          <div class="all-topic-entry-content">
+            <p>${escapeHTML(topic.description)}</p>
+            <h4>Study points</h4>
+            <ol>${topic.steps.map((step) => `<li>${escapeHTML(step)}</li>`).join("")}</ol>
+            <p><strong>Mini project:</strong> ${escapeHTML(topic.project)}</p>
+            <p><strong>Tools:</strong> ${topic.tools.map(escapeHTML).join(" · ")}</p>
+            <div class="modal-topic-links">
+              <a href="${getVideoURL(topic.name)}" target="_blank" rel="noopener noreferrer">Kannada videos ↗</a>
+              <a href="${getLearningURL(topic.name)}" target="_blank" rel="noopener noreferrer">Learning links ↗</a>
+            </div>
+          </div>
+        </details>
+      `;
+    }).join("");
+    return `
+      <details class="all-topic-category" data-category-index="${index}">
+        <summary>
+          <span>${escapeHTML(category.title)}</span>
+          <span class="all-topic-count">${categoryTopics.length} ${categoryTopics.length === 1 ? "topic" : "topics"}</span>
+        </summary>
+        <div class="all-topic-entries">${entries}</div>
+      </details>
+    `;
+  }).join("");
+  openAllTopicsButton.disabled = false;
+  filterAllTopics();
+}
+
+function filterAllTopics() {
+  const topics = window.roadmapTopics;
+  if (!topics) return;
+  const query = allTopicsSearch.value.trim().toLowerCase();
+  let visibleCount = 0;
+  allTopicsContent.querySelectorAll(".all-topic-category").forEach((category) => {
+    const entries = [...category.querySelectorAll(".all-topic-entry")];
+    let categoryCount = 0;
+    entries.forEach((entry) => {
+      const matches = !query || entry.dataset.topicSearch.includes(query);
+      entry.hidden = !matches;
+      entry.open = Boolean(query && matches);
+      if (matches) categoryCount += 1;
+    });
+    category.hidden = categoryCount === 0;
+    category.open = Boolean(query && categoryCount > 0);
+    visibleCount += categoryCount;
+  });
+  allTopicsStatus.textContent = query
+    ? visibleCount
+      ? `Showing ${visibleCount} of ${topics.length} topics`
+      : "No topics match your search. Try another word."
+    : `${topics.length} topics across ${mainCategories.length} categories`;
+}
+
 function renderTopics(topics, filter = "all", search = "", selectedNames = null, categoryTitle = "") {
   const query = search.trim().toLowerCase();
   const filtered = topics.filter((topic) =>
@@ -288,7 +363,7 @@ function updateSaveButton() {
 
 function closeDialog(dialog) {
   dialog.hidden = true;
-  if (categoryDialog.hidden && projectDialog.hidden) {
+  if (categoryDialog.hidden && allTopicsDialog.hidden && projectDialog.hidden) {
     document.body.classList.remove("dialog-open");
     if (lastDialogTrigger && document.contains(lastDialogTrigger)) lastDialogTrigger.focus();
   }
@@ -363,6 +438,16 @@ function showProjectGuide(project, trigger) {
   projectDialog.querySelector("[data-close-project]").focus();
 }
 
+function showAllTopicsDialog(trigger) {
+  if (!window.roadmapTopics) return;
+  lastDialogTrigger = trigger;
+  allTopicsSearch.value = "";
+  filterAllTopics();
+  allTopicsDialog.hidden = false;
+  document.body.classList.add("dialog-open");
+  allTopicsSearch.focus();
+}
+
 renderResources();
 renderProjects();
 renderSavedCategories();
@@ -378,6 +463,7 @@ fetch("topics.json")
     if (!Array.isArray(topics) || topics.length === 0) throw new Error("The topic list is empty.");
     window.roadmapTopics = topics;
     renderCategories(topics);
+    renderAllTopics(topics);
     renderTopics(topics);
   })
   .catch((error) => {
@@ -408,6 +494,9 @@ searchInput.addEventListener("input", () => {
     activeCategory ? activeCategory.title : ""
   );
 });
+
+openAllTopicsButton.addEventListener("click", () => showAllTopicsDialog(openAllTopicsButton));
+allTopicsSearch.addEventListener("input", filterAllTopics);
 
 categoryGrid.addEventListener("click", (event) => {
   const button = event.target.closest("[data-category-index]");
@@ -479,6 +568,12 @@ categoryDialog.addEventListener("click", (event) => {
   }
 });
 
+allTopicsDialog.addEventListener("click", (event) => {
+  if (event.target === allTopicsDialog || event.target.closest("[data-close-all-topics]")) {
+    closeDialog(allTopicsDialog);
+  }
+});
+
 projectGrid.addEventListener("click", (event) => {
   const button = event.target.closest("[data-open-project]");
   if (!button) return;
@@ -519,6 +614,7 @@ document.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (!categoryDialog.hidden) closeDialog(categoryDialog);
+    if (!allTopicsDialog.hidden) closeDialog(allTopicsDialog);
     if (!projectDialog.hidden) closeDialog(projectDialog);
     closeProfilePopovers();
   }

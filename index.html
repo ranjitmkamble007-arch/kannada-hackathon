@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=project-guides-20261203" />
+    <link rel="stylesheet" href="styles.css?v=all-topics-clear-brand-20261203-v2" />
   </head>
   <body>
     <header class="nav-wrap">
@@ -80,7 +80,10 @@
             <span class="kicker">20 MAIN LEARNING CATEGORIES</span>
             <h2>Choose what you want to learn.</h2>
           </div>
-          <p>Pick a category to see its matching topics, step-by-step points, tools, projects and learning links.</p>
+          <div class="category-tools">
+            <p>Browse all 60+ topics in one searchable tool, or open a category for its points, tools, projects and links.</p>
+            <button class="button button-primary" type="button" id="open-all-topics" disabled>Open all topics tool <span>→</span></button>
+          </div>
         </div>
         <div class="category-grid" id="category-grid" aria-label="20 main learning categories"></div>
         <div class="saved-list">
@@ -260,6 +263,25 @@
         </section>
       </div>
 
+      <div class="modal-overlay" id="all-topics-dialog" hidden>
+        <section class="modal-panel all-topics-panel" role="dialog" aria-modal="true" aria-labelledby="all-topics-dialog-title">
+          <header class="modal-header">
+            <div>
+              <span class="kicker">ONE ALL-IN-ONE LEARNING TOOL</span>
+              <h2 id="all-topics-dialog-title">All learning topics</h2>
+            </div>
+            <button class="modal-close" type="button" data-close-all-topics aria-label="Close all topics tool">×</button>
+          </header>
+          <p class="modal-intro">Search the complete topic list, grouped inside all 20 learning categories. Open any topic for its study points, mini project, tools, videos and learning links.</p>
+          <label class="all-topics-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="all-topics-search" type="search" placeholder="Search all topics, tools or projects..." aria-label="Search all learning topics" />
+          </label>
+          <p class="all-topics-status" id="all-topics-status" role="status" aria-live="polite">Loading topics…</p>
+          <div class="all-topics-content" id="all-topics-content"></div>
+        </section>
+      </div>
+
       <div class="modal-overlay" id="project-dialog" hidden>
         <section class="modal-panel project-guide-panel" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
           <header class="modal-header">
@@ -313,6 +335,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=project-guides-20261203"></script>
+    <script src="script.js?v=all-topics-clear-brand-20261203-v2"></script>
   </body>
 </html>

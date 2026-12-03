@@ -1,0 +1,948 @@
+[
+    {
+        "name":  "Computer Fundamentals",
+        "level":  0,
+        "description":  "How computers work: hardware, software, files and number systems.",
+        "steps":  [
+                      "Learn CPU, RAM, storage and OS roles",
+                      "Practice binary and hexadecimal",
+                      "Organize files and folders"
+                  ],
+        "tools":  [
+                      "Any laptop",
+                      "calculator"
+                  ],
+        "project":  "Binary to decimal converter"
+    },
+    {
+        "name":  "Programming in C",
+        "level":  0,
+        "description":  "The classic language that teaches how programs really work.",
+        "steps":  [
+                      "printf, scanf, loops, functions",
+                      "Arrays and strings",
+                      "Pointers, structures and files"
+                  ],
+        "tools":  [
+                      "GCC",
+                      "Programiz online compiler"
+                  ],
+        "project":  "Student marks calculator"
+    },
+    {
+        "name":  "Programming in Python",
+        "level":  0,
+        "description":  "Simple, powerful language used in AI, web and automation.",
+        "steps":  [
+                      "Variables, input, loops, functions",
+                      "Lists, dictionaries, files",
+                      "Modules and error handling"
+                  ],
+        "tools":  [
+                      "Python",
+                      "VS Code",
+                      "Thonny"
+                  ],
+        "project":  "Quiz game"
+    },
+    {
+        "name":  "Git and GitHub",
+        "level":  0,
+        "description":  "Save versions of your code and share it online.",
+        "steps":  [
+                      "Install Git, learn init, add, commit",
+                      "Push and pull with GitHub",
+                      "Branches and pull requests"
+                  ],
+        "tools":  [
+                      "Git",
+                      "GitHub"
+                  ],
+        "project":  "Put every project on GitHub"
+    },
+    {
+        "name":  "Math and Logic",
+        "level":  0,
+        "description":  "Algebra, logic, sets and statistics for problem solving.",
+        "steps":  [
+                      "Boolean logic: AND, OR, NOT",
+                      "Functions and sets",
+                      "Mean, median, probability"
+                  ],
+        "tools":  [
+                      "Notebook",
+                      "Desmos"
+                  ],
+        "project":  "Truth table generator"
+    },
+    {
+        "name":  "Linux and Command Line",
+        "level":  0,
+        "description":  "Work faster with the terminal.",
+        "steps":  [
+                      "ls, cd, mkdir, cp, mv, rm",
+                      "Permissions and users",
+                      "Shell scripts"
+                  ],
+        "tools":  [
+                      "Ubuntu",
+                      "WSL"
+                  ],
+        "project":  "Backup script"
+    },
+    {
+        "name":  "Networking Basics",
+        "level":  0,
+        "description":  "How the internet connects computers.",
+        "steps":  [
+                      "IP addresses, DNS, HTTP",
+                      "Browser request lifecycle",
+                      "LAN vs WAN"
+                  ],
+        "tools":  [
+                      "Wireshark",
+                      "ping"
+                  ],
+        "project":  "Draw your home network"
+    },
+    {
+        "name":  "Cyber Safety",
+        "level":  0,
+        "description":  "Protect yourself and your data online.",
+        "steps":  [
+                      "Strong passwords and 2FA",
+                      "Spot phishing links",
+                      "Keep software updated"
+                  ],
+        "tools":  [
+                      "Password manager"
+                  ],
+        "project":  "Password strength checker"
+    },
+    {
+        "name":  "Databases and SQL",
+        "level":  0,
+        "description":  "Store and query data.",
+        "steps":  [
+                      "Tables, rows, keys",
+                      "SELECT, INSERT, UPDATE, DELETE",
+                      "WHERE, ORDER BY, JOIN"
+                  ],
+        "tools":  [
+                      "SQLite",
+                      "MySQL"
+                  ],
+        "project":  "Library database"
+    },
+    {
+        "name":  "Communication and Teamwork",
+        "level":  0,
+        "description":  "Soft skills that decide careers.",
+        "steps":  [
+                      "Write clear emails and README files",
+                      "Practice short presentations",
+                      "Give and take feedback"
+                  ],
+        "tools":  [
+                      "Docs",
+                      "Slides"
+                  ],
+        "project":  "Present one project to class"
+    },
+    {
+        "name":  "Data Structures and Algorithms",
+        "level":  1,
+        "description":  "The core of coding interviews and efficient programs.",
+        "steps":  [
+                      "Arrays, linked lists, stacks, queues",
+                      "Trees, graphs, hashing",
+                      "Sorting, searching, recursion, Big-O"
+                  ],
+        "tools":  [
+                      "LeetCode",
+                      "GeeksforGeeks"
+                  ],
+        "project":  "Implement 5 sorting algorithms"
+    },
+    {
+        "name":  "Object-Oriented Programming",
+        "level":  1,
+        "description":  "Organize code with classes and objects.",
+        "steps":  [
+                      "Classes, objects, constructors",
+                      "Inheritance and polymorphism",
+                      "Encapsulation and design patterns"
+                  ],
+        "tools":  [
+                      "Python",
+                      "Java",
+                      "C++"
+                  ],
+        "project":  "Bank account system"
+    },
+    {
+        "name":  "Web Development",
+        "level":  1,
+        "description":  "Build websites with HTML, CSS and JavaScript.",
+        "steps":  [
+                      "HTML structure, CSS layout",
+                      "JavaScript and the DOM",
+                      "Responsive design, React basics"
+                  ],
+        "tools":  [
+                      "VS Code",
+                      "Chrome DevTools"
+                  ],
+        "project":  "Personal portfolio site"
+    },
+    {
+        "name":  "APIs and Backend",
+        "level":  1,
+        "description":  "The server side that powers apps.",
+        "steps":  [
+                      "REST, JSON, HTTP methods",
+                      "Flask or Node.js routes",
+                      "Authentication and databases"
+                  ],
+        "tools":  [
+                      "Flask",
+                      "Postman",
+                      "SQLite"
+                  ],
+        "project":  "To-do API with login"
+    },
+    {
+        "name":  "Operating System Concepts",
+        "level":  1,
+        "description":  "What happens inside Windows and Linux.",
+        "steps":  [
+                      "Processes and threads",
+                      "Memory management",
+                      "Scheduling and deadlocks"
+                  ],
+        "tools":  [
+                      "Linux",
+                      "VirtualBox"
+                  ],
+        "project":  "Round-robin scheduler simulator"
+    },
+    {
+        "name":  "AI and Machine Learning",
+        "level":  2,
+        "description":  "Teach computers to learn patterns from data.",
+        "steps":  [
+                      "Python, NumPy, Pandas",
+                      "Regression, classification, clustering",
+                      "Neural networks, CNNs, Transformers"
+                  ],
+        "tools":  [
+                      "scikit-learn",
+                      "PyTorch",
+                      "TensorFlow"
+                  ],
+        "project":  "Handwritten digit recognizer"
+    },
+    {
+        "name":  "Generative AI and LLMs",
+        "level":  2,
+        "description":  "The new generation: AI that writes text, code and images.",
+        "steps":  [
+                      "Prompt writing and LLM basics",
+                      "Embeddings and vector databases",
+                      "RAG, fine-tuning, AI agents"
+                  ],
+        "tools":  [
+                      "Claude API",
+                      "Hugging Face",
+                      "LangChain"
+                  ],
+        "project":  "Chatbot that answers from your notes"
+    },
+    {
+        "name":  "Cloud Computing",
+        "level":  2,
+        "description":  "Run apps on servers over the internet.",
+        "steps":  [
+                      "IaaS, PaaS, SaaS",
+                      "Deploy a web app",
+                      "Serverless, IAM, Terraform"
+                  ],
+        "tools":  [
+                      "AWS",
+                      "Azure",
+                      "Google Cloud"
+                  ],
+        "project":  "Deploy a Flask app with database"
+    },
+    {
+        "name":  "Data Science and Big Data",
+        "level":  2,
+        "description":  "Find insights in data.",
+        "steps":  [
+                      "Pandas and Matplotlib",
+                      "Cleaning and statistics",
+                      "Spark, ETL, dashboards"
+                  ],
+        "tools":  [
+                      "Jupyter",
+                      "SQL",
+                      "Power BI"
+                  ],
+        "project":  "Dashboard on a public dataset"
+    },
+    {
+        "name":  "DevOps, Docker and CI/CD",
+        "level":  2,
+        "description":  "Build, test and release software automatically.",
+        "steps":  [
+                      "Containers with Docker",
+                      "GitHub Actions pipelines",
+                      "Kubernetes and monitoring"
+                  ],
+        "tools":  [
+                      "Docker",
+                      "Kubernetes",
+                      "Grafana"
+                  ],
+        "project":  "Auto-deploy on every git push"
+    },
+    {
+        "name":  "Cybersecurity and Ethical Hacking",
+        "level":  2,
+        "description":  "Defend systems by learning how attacks work, legally.",
+        "steps":  [
+                      "Networking and Linux first",
+                      "OWASP Top 10, cryptography",
+                      "Pentesting in legal labs only"
+                  ],
+        "tools":  [
+                      "Kali",
+                      "Burp Suite",
+                      "Nmap"
+                  ],
+        "project":  "Solve CTF challenges"
+    },
+    {
+        "name":  "IoT and Embedded Systems",
+        "level":  2,
+        "description":  "Connect sensors and devices to the internet.",
+        "steps":  [
+                      "Arduino and ESP32 basics",
+                      "Read sensors, use MQTT",
+                      "Edge computing, device security"
+                  ],
+        "tools":  [
+                      "ESP32",
+                      "Raspberry Pi",
+                      "Node-RED"
+                  ],
+        "project":  "Smart room monitor"
+    },
+    {
+        "name":  "Blockchain and Web3",
+        "level":  2,
+        "description":  "Tamper-resistant shared ledgers and smart contracts.",
+        "steps":  [
+                      "Hashes, blocks, chains",
+                      "Smart contracts in Solidity",
+                      "Consensus and contract security"
+                  ],
+        "tools":  [
+                      "Solidity",
+                      "Hardhat"
+                  ],
+        "project":  "Voting contract on a testnet"
+    },
+    {
+        "name":  "AR / VR and Spatial Computing",
+        "level":  2,
+        "description":  "Immersive 3D and mixed-reality experiences.",
+        "steps":  [
+                      "3D basics in Blender",
+                      "Unity scenes and C#",
+                      "Tracking, SLAM, VR comfort"
+                  ],
+        "tools":  [
+                      "Unity",
+                      "WebXR",
+                      "Blender"
+                  ],
+        "project":  "AR app placing 3D models"
+    },
+    {
+        "name":  "Robotics and Automation",
+        "level":  2,
+        "description":  "Machines that sense, think and act.",
+        "steps":  [
+                      "Motors, sensors, control loops",
+                      "Arduino obstacle robot",
+                      "ROS 2, PID, computer vision"
+                  ],
+        "tools":  [
+                      "Arduino",
+                      "ROS 2",
+                      "OpenCV"
+                  ],
+        "project":  "Line-following robot"
+    },
+    {
+        "name":  "5G and Next-Gen Networks",
+        "level":  2,
+        "description":  "Faster, low-delay networks for many devices.",
+        "steps":  [
+                      "4G vs 5G, spectrum",
+                      "Network slicing, MIMO",
+                      "SDN, NFV, edge computing, 6G"
+                  ],
+        "tools":  [
+                      "Open5GS",
+                      "ns-3"
+                  ],
+        "project":  "Virtual 5G core lab"
+    },
+    {
+        "name":  "Quantum Computing",
+        "level":  2,
+        "description":  "Computing with qubits and quantum physics.",
+        "steps":  [
+                      "Linear algebra and qubits",
+                      "Gates and circuits",
+                      "Grover, Shor, post-quantum crypto"
+                  ],
+        "tools":  [
+                      "Qiskit",
+                      "IBM Quantum"
+                  ],
+        "project":  "Bell-state circuit on real hardware"
+    },
+    {
+        "name":  "System Design",
+        "level":  2,
+        "description":  "Design apps that serve millions of users.",
+        "steps":  [
+                      "Load balancers, caching, queues",
+                      "Databases: SQL vs NoSQL, sharding",
+                      "CAP theorem, microservices"
+                  ],
+        "tools":  [
+                      "Draw.io",
+                      "Redis"
+                  ],
+        "project":  "Design a URL shortener"
+    },
+    {
+        "name":  "Software Engineering and Agile",
+        "level":  1,
+        "description":  "How teams plan, build and ship software.",
+        "steps":  [
+                      "SDLC and Agile/Scrum",
+                      "UML diagrams and requirements",
+                      "Testing, code review, version control"
+                  ],
+        "tools":  [
+                      "Jira",
+                      "Trello",
+                      "GitHub"
+                  ],
+        "project":  "Plan a project with user stories"
+    },
+    {
+        "name":  "Mobile App Development",
+        "level":  1,
+        "description":  "Build apps for Android and iOS.",
+        "steps":  [
+                      "Learn Kotlin or Flutter (Dart)",
+                      "Screens, navigation and forms",
+                      "Connect to an API and a database"
+                  ],
+        "tools":  [
+                      "Android Studio",
+                      "Flutter"
+                  ],
+        "project":  "Expense tracker app"
+    },
+    {
+        "name":  "Competitive Programming",
+        "level":  1,
+        "description":  "Solve timed problems to sharpen logic and speed.",
+        "steps":  [
+                      "Master loops, arrays and strings",
+                      "Learn greedy, recursion and DP",
+                      "Join Codeforces and CodeChef contests"
+                  ],
+        "tools":  [
+                      "Codeforces",
+                      "CodeChef",
+                      "LeetCode"
+                  ],
+        "project":  "Solve 100 problems in 3 months"
+    },
+    {
+        "name":  "Computer Architecture",
+        "level":  1,
+        "description":  "How CPUs, memory and instructions really work.",
+        "steps":  [
+                      "Logic gates and number systems",
+                      "CPU, registers and cache",
+                      "Assembly basics and pipelines"
+                  ],
+        "tools":  [
+                      "Logisim",
+                      "Ripes"
+                  ],
+        "project":  "4-bit adder in Logisim"
+    },
+    {
+        "name":  "Open Source and Portfolio",
+        "level":  1,
+        "description":  "Build a public profile that employers can see.",
+        "steps":  [
+                      "Fork and read a small repo",
+                      "Fix a typo or small bug",
+                      "Open a pull request"
+                  ],
+        "tools":  [
+                      "GitHub",
+                      "LinkedIn"
+                  ],
+        "project":  "Make your first pull request"
+    },
+    {
+        "name":  "Computer Vision",
+        "level":  2,
+        "description":  "Let computers understand images and video.",
+        "steps":  [
+                      "Images as arrays, OpenCV basics",
+                      "Face and object detection",
+                      "CNNs, YOLO, segmentation"
+                  ],
+        "tools":  [
+                      "OpenCV",
+                      "PyTorch",
+                      "YOLO"
+                  ],
+        "project":  "Face-detecting webcam app"
+    },
+    {
+        "name":  "Natural Language Processing",
+        "level":  2,
+        "description":  "Make computers understand human language.",
+        "steps":  [
+                      "Tokenization and bag of words",
+                      "Embeddings and transformers",
+                      "Sentiment analysis, translation, chatbots"
+                  ],
+        "tools":  [
+                      "NLTK",
+                      "spaCy",
+                      "Hugging Face"
+                  ],
+        "project":  "Sentiment analyzer for reviews"
+    },
+    {
+        "name":  "Reinforcement Learning",
+        "level":  2,
+        "description":  "AI that learns by trial, reward and penalty.",
+        "steps":  [
+                      "Agents, rewards and environments",
+                      "Q-learning",
+                      "Deep RL: DQN and PPO"
+                  ],
+        "tools":  [
+                      "Gymnasium",
+                      "Stable-Baselines3"
+                  ],
+        "project":  "Agent that balances a pole"
+    },
+    {
+        "name":  "MLOps",
+        "level":  2,
+        "description":  "Deploy and maintain machine-learning models in production.",
+        "steps":  [
+                      "Track experiments and data versions",
+                      "Package models with Docker",
+                      "Monitor and retrain models"
+                  ],
+        "tools":  [
+                      "MLflow",
+                      "DVC",
+                      "Docker"
+                  ],
+        "project":  "Deploy an ML model as an API"
+    },
+    {
+        "name":  "Game Development",
+        "level":  2,
+        "description":  "Create 2D and 3D games.",
+        "steps":  [
+                      "Game loop, sprites, collisions",
+                      "Learn Unity (C#) or Godot",
+                      "Physics, enemy AI, publishing"
+                  ],
+        "tools":  [
+                      "Unity",
+                      "Godot",
+                      "Pygame"
+                  ],
+        "project":  "2D platformer game"
+    },
+    {
+        "name":  "Edge AI and TinyML",
+        "level":  2,
+        "description":  "Run AI models on tiny, low-power devices.",
+        "steps":  [
+                      "Learn microcontroller basics",
+                      "Train a small model with TensorFlow",
+                      "Convert to TensorFlow Lite and deploy"
+                  ],
+        "tools":  [
+                      "Arduino",
+                      "TensorFlow Lite"
+                  ],
+        "project":  "Gesture recognizer on a microcontroller"
+    },
+    {
+        "name":  "Rust and Systems Programming",
+        "level":  2,
+        "description":  "Fast, safe low-level code for tools and operating systems.",
+        "steps":  [
+                      "Ownership and borrowing",
+                      "Structs, enums and error handling",
+                      "Concurrency and command-line tools"
+                  ],
+        "tools":  [
+                      "Rust",
+                      "Cargo"
+                  ],
+        "project":  "Command-line to-do app in Rust"
+    },
+    {
+        "name":  "Digital Electronics",
+        "level":  0,
+        "description":  "Logic gates and circuits behind every computer.",
+        "steps":  [
+                      "AND, OR, NOT and truth tables",
+                      "Combinational circuits: adders and multiplexers",
+                      "Flip-flops and counters"
+                  ],
+        "tools":  [
+                      "Logisim",
+                      "Tinkercad"
+                  ],
+        "project":  "4-bit counter"
+    },
+    {
+        "name":  "Excel and Data Analysis",
+        "level":  0,
+        "description":  "Organize and analyze data with spreadsheets.",
+        "steps":  [
+                      "Formulas and functions",
+                      "Sorting, filtering and pivot tables",
+                      "Charts and simple dashboards"
+                  ],
+        "tools":  [
+                      "Excel",
+                      "Google Sheets"
+                  ],
+        "project":  "Monthly expense dashboard"
+    },
+    {
+        "name":  "Prompt Engineering",
+        "level":  0,
+        "description":  "Get better answers from AI tools.",
+        "steps":  [
+                      "Be clear and give context",
+                      "Show examples of the output you want",
+                      "Check and improve AI answers"
+                  ],
+        "tools":  [
+                      "Claude",
+                      "ChatGPT"
+                  ],
+        "project":  "Prompt cheat sheet for your subjects"
+    },
+    {
+        "name":  "Java Programming",
+        "level":  1,
+        "description":  "A popular language for apps, Android and large companies.",
+        "steps":  [
+                      "Syntax, classes and objects",
+                      "Collections and exceptions",
+                      "File handling, JDBC, basic Spring Boot"
+                  ],
+        "tools":  [
+                      "JDK",
+                      "IntelliJ IDEA"
+                  ],
+        "project":  "Library management system"
+    },
+    {
+        "name":  "C++ Programming",
+        "level":  1,
+        "description":  "C with classes and the STL, loved in competitive coding.",
+        "steps":  [
+                      "Classes and pointers",
+                      "STL: vector, map, set",
+                      "Templates and file handling"
+                  ],
+        "tools":  [
+                      "g++",
+                      "Code::Blocks"
+                  ],
+        "project":  "Contact book app"
+    },
+    {
+        "name":  "Discrete Mathematics",
+        "level":  1,
+        "description":  "The math behind algorithms and computer science.",
+        "steps":  [
+                      "Sets, relations and functions",
+                      "Graphs and trees",
+                      "Combinatorics and proofs"
+                  ],
+        "tools":  [
+                      "Notebook",
+                      "Desmos"
+                  ],
+        "project":  "Shortest-path program on a graph"
+    },
+    {
+        "name":  "Data Engineering",
+        "level":  2,
+        "description":  "Build pipelines that move and prepare data at scale.",
+        "steps":  [
+                      "SQL and Python for data",
+                      "ETL pipelines",
+                      "Airflow, Kafka and data warehouses"
+                  ],
+        "tools":  [
+                      "Airflow",
+                      "Kafka",
+                      "BigQuery"
+                  ],
+        "project":  "Daily ETL pipeline"
+    },
+    {
+        "name":  "Cloud Security",
+        "level":  2,
+        "description":  "Keep cloud apps and data safe.",
+        "steps":  [
+                      "Identity and access management (IAM)",
+                      "Encryption and key management",
+                      "Logging, monitoring and compliance"
+                  ],
+        "tools":  [
+                      "AWS IAM",
+                      "GuardDuty"
+                  ],
+        "project":  "Secure a storage bucket with least privilege"
+    },
+    {
+        "name":  "Microservices and Kubernetes",
+        "level":  2,
+        "description":  "Split big apps into small services and run them at scale.",
+        "steps":  [
+                      "REST APIs and service communication",
+                      "Docker containers",
+                      "Kubernetes pods, services and scaling"
+                  ],
+        "tools":  [
+                      "Docker",
+                      "Kubernetes",
+                      "Minikube"
+                  ],
+        "project":  "Deploy 2 services on Minikube"
+    },
+    {
+        "name":  "Problem Solving and Logic Building",
+        "level":  0,
+        "description":  "The skill behind every program: turning a problem into clear steps.",
+        "steps":  [
+                      "Understand the problem, input and output",
+                      "Write the steps as pseudocode",
+                      "Draw a flowchart",
+                      "Dry-run with a small example",
+                      "Convert it to C or Python code"
+                  ],
+        "tools":  [
+                      "Pen and paper",
+                      "flowchart tools"
+                  ],
+        "project":  "Solve 20 beginner problems with flowcharts"
+    },
+    {
+        "name":  "Debugging and Testing",
+        "level":  0,
+        "description":  "Find and fix mistakes quickly.",
+        "steps":  [
+                      "Read the error message line by line",
+                      "Print variable values to trace the problem",
+                      "Test with small, normal and extreme inputs",
+                      "Use a debugger: breakpoints and step through",
+                      "Write simple test cases"
+                  ],
+        "tools":  [
+                      "VS Code debugger",
+                      "gdb",
+                      "pytest"
+                  ],
+        "project":  "Debug 5 broken programs"
+    },
+    {
+        "name":  "Aptitude and Reasoning",
+        "level":  0,
+        "description":  "Needed for placements and online tests.",
+        "steps":  [
+                      "Percentages, ratio and averages",
+                      "Time, speed and work",
+                      "Number series and puzzles",
+                      "Logical reasoning",
+                      "Take one timed practice test every week"
+                  ],
+        "tools":  [
+                      "IndiaBIX",
+                      "PrepInsta"
+                  ],
+        "project":  "Weekly 30-minute practice test"
+    },
+    {
+        "name":  "Time Management and Study Skills",
+        "level":  0,
+        "description":  "Learn more in less time.",
+        "steps":  [
+                      "Make a weekly timetable",
+                      "Study in 25-minute focus blocks",
+                      "Revise notes within 24 hours",
+                      "Learn by building, not only reading",
+                      "Track your progress every Sunday"
+                  ],
+        "tools":  [
+                      "Notion",
+                      "Google Calendar"
+                  ],
+        "project":  "Plan a 4-week study schedule"
+    },
+    {
+        "name":  "English and Technical Writing",
+        "level":  0,
+        "description":  "Write and speak clearly as an engineer.",
+        "steps":  [
+                      "Write short, clear emails",
+                      "Read documentation daily",
+                      "Write a README for every project",
+                      "Speak for 5 minutes a day",
+                      "Prepare a 2-minute self-introduction"
+                  ],
+        "tools":  [
+                      "Grammarly",
+                      "Google Docs"
+                  ],
+        "project":  "README for one of your projects"
+    },
+    {
+        "name":  "DBMS Concepts",
+        "level":  1,
+        "description":  "The theory behind databases.",
+        "steps":  [
+                      "ER diagrams and keys",
+                      "Normalization: 1NF, 2NF, 3NF",
+                      "SQL joins and subqueries",
+                      "Transactions and ACID",
+                      "Indexes and query speed"
+                  ],
+        "tools":  [
+                      "MySQL",
+                      "PostgreSQL",
+                      "draw.io"
+                  ],
+        "project":  "Design a college database"
+    },
+    {
+        "name":  "Computer Networks",
+        "level":  1,
+        "description":  "How data travels across the internet.",
+        "steps":  [
+                      "OSI and TCP/IP models",
+                      "IP addressing and subnetting",
+                      "TCP vs UDP",
+                      "HTTP, DNS and DHCP",
+                      "Routing and switching basics"
+                  ],
+        "tools":  [
+                      "Cisco Packet Tracer",
+                      "Wireshark"
+                  ],
+        "project":  "Simulate a small office network"
+    },
+    {
+        "name":  "Software Testing",
+        "level":  1,
+        "description":  "Make sure software works before users see it.",
+        "steps":  [
+                      "Manual vs automated testing",
+                      "Unit and integration tests",
+                      "Test cases and bug reports",
+                      "Write tests with pytest",
+                      "Learn test-driven development"
+                  ],
+        "tools":  [
+                      "pytest",
+                      "Selenium"
+                  ],
+        "project":  "Test cases for your calculator project"
+    },
+    {
+        "name":  "Resume, LinkedIn and Portfolio",
+        "level":  1,
+        "description":  "Show your skills to recruiters.",
+        "steps":  [
+                      "One-page resume with projects",
+                      "LinkedIn profile with a clear headline",
+                      "GitHub README on every project",
+                      "Portfolio website",
+                      "Get feedback from seniors"
+                  ],
+        "tools":  [
+                      "Canva",
+                      "GitHub Pages",
+                      "LinkedIn"
+                  ],
+        "project":  "Publish your portfolio and update your resume"
+    },
+    {
+        "name":  "Interview Preparation",
+        "level":  1,
+        "description":  "Get ready for campus and company interviews.",
+        "steps":  [
+                      "Revise DSA and core subjects",
+                      "Practice HR questions",
+                      "Do mock interviews",
+                      "Practice coding on a whiteboard",
+                      "Learn to explain your projects"
+                  ],
+        "tools":  [
+                      "LeetCode",
+                      "Pramp",
+                      "GeeksforGeeks"
+                  ],
+        "project":  "3 mock interviews with friends"
+    },
+    {
+        "name":  "Internships and Career Roadmap",
+        "level":  1,
+        "description":  "Choose a path and get real experience.",
+        "steps":  [
+                      "Explore roles: developer, data, security, cloud",
+                      "Pick one path and make a 6-month plan",
+                      "Apply for internships and open source",
+                      "Join hackathons and coding clubs",
+                      "Build a network with seniors and alumni"
+                  ],
+        "tools":  [
+                      "Internshala",
+                      "LinkedIn",
+                      "Devpost"
+                  ],
+        "project":  "Write your 1-year career plan"
+    }
+]
